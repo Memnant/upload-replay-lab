@@ -1,0 +1,14 @@
+{
+  "R01": "Server saved the album but the app timed out. Can I repeat the exact upload?",
+  "R02": "After re-encoding, the delimiter changed but each file is identical.",
+  "R03": "Is renaming front.txt to local-copy.txt an edit?",
+  "R04": "I kept the name and size but the last photo has new bytes.",
+  "R05": "Does putting the former cover last matter?",
+  "R06": "The second photo is now included twice. May I reuse the old result?",
+  "R07": "Same byte stream, different cut between the two files.",
+  "R08": "Only the words under the album changed.",
+  "R09": "Same owner and pictures but a fresh key. Should I get another album?",
+  "R10": "Can two people use the same submission key?",
+  "R11": "The old album had two photos. Only the first was sent this time.",
+  "R12": "The request has both a new boundary and a modified attachment."
+}

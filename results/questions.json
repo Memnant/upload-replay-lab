@@ -1,0 +1,105 @@
+{
+  "schema": "upload-replay-questions/v1",
+  "queries": 12,
+  "verified": 12,
+  "supported": 7,
+  "sameActionWrongCard": 2,
+  "results": [
+    {
+      "expected": "R01",
+      "observed": "R01",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "Server saved the album but the app timed out. Can I repeat the exact upload?"
+    },
+    {
+      "expected": "R02",
+      "observed": "R08",
+      "cardSuggestsSameAction": false,
+      "match": "partial",
+      "supported": false,
+      "question": "After re-encoding, the delimiter changed but each file is identical."
+    },
+    {
+      "expected": "R03",
+      "observed": "R03",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "Is renaming front.txt to local-copy.txt an edit?"
+    },
+    {
+      "expected": "R04",
+      "observed": "R12",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": false,
+      "question": "I kept the name and size but the last photo has new bytes."
+    },
+    {
+      "expected": "R05",
+      "observed": "R05",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "Does putting the former cover last matter?"
+    },
+    {
+      "expected": "R06",
+      "observed": "R06",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "The second photo is now included twice. May I reuse the old result?"
+    },
+    {
+      "expected": "R07",
+      "observed": "R07",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "Same byte stream, different cut between the two files."
+    },
+    {
+      "expected": "R08",
+      "observed": "R08",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "Only the words under the album changed."
+    },
+    {
+      "expected": "R09",
+      "observed": "R06",
+      "cardSuggestsSameAction": false,
+      "match": "partial",
+      "supported": false,
+      "question": "Same owner and pictures but a fresh key. Should I get another album?"
+    },
+    {
+      "expected": "R10",
+      "observed": "R09",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": false,
+      "question": "Can two people use the same submission key?"
+    },
+    {
+      "expected": "R11",
+      "observed": "R11",
+      "cardSuggestsSameAction": true,
+      "match": "partial",
+      "supported": true,
+      "question": "The old album had two photos. Only the first was sent this time."
+    },
+    {
+      "expected": "R12",
+      "observed": "R02",
+      "cardSuggestsSameAction": false,
+      "match": "partial",
+      "supported": false,
+      "question": "The request has both a new boundary and a modified attachment."
+    }
+  ]
+}

@@ -12,6 +12,19 @@ node scripts/experiment.mjs --check
 
 Those commands use only Node.js 22.14+ built-ins. The lab builds a real request body and reads it with `Request.formData()`. No request leaves the process. The strings stand in for tiny binary attachments. No real photos or service accounts are needed.
 
+## Review a single answer
+
+After `pnpm install --frozen-lockfile --ignore-scripts`, try the same proposal with two different receipts. The second command intentionally exits 2.
+
+```sh
+node scripts/review.mjs --case R06 --action conflict --receipt pack/receipts/R06.json
+node scripts/review.mjs --case R06 --action conflict --receipt pack/receipts/R05.json
+```
+
+Both receipts verify. Both cards call for a conflict. Only R06 explains the extra copy. The [review command](REVIEW.md) returns three independent checks, the actual evidence text and a Knolo citation. It can also search the pinned image, export a fresh receipt and review it in one local run.
+
+I tried [12 differently worded questions](results/questions.json) with the same pack. All 12 receipts verified. Seven first results were the intended card. Two of the five misses would pass an action-only check. Run `pnpm test:local` to repeat the experiment.
+
 ![Comparison of all 11 methods across 12 multipart pairs](results/cases.svg)
 
 ## What the experiment measures

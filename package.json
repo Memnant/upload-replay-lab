@@ -8,7 +8,9 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "test": "node --test test/compare.test.mjs",
+    "test": "node --test test/compare.test.mjs test/review.test.mjs",
+    "test:local": "node --test test/review-local.test.mjs && node scripts/questions.mjs",
+    "review": "node scripts/review.mjs",
     "experiment": "node scripts/experiment.mjs",
     "build": "node scripts/pack.mjs",
     "verify": "node scripts/verify.mjs",
