@@ -1,0 +1,273 @@
+{
+  "base": {
+    "owner": "ridge",
+    "key": "post-7",
+    "boundary": "delta-53",
+    "caption": "Dusk on the trail",
+    "files": [
+      [
+        "p.dat",
+        "XY"
+      ],
+      [
+        "q.dat",
+        "JKN"
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "label": "R01",
+      "change": {},
+      "ask": "The acknowledgement was lost. Retry with the unmodified fields and both photos."
+    },
+    {
+      "label": "R02",
+      "change": {
+        "boundary": "indigo"
+      },
+      "ask": "Only the wire delimiter changed when the app retried."
+    },
+    {
+      "label": "R03",
+      "change": {
+        "files": [
+          [
+            "trip.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ]
+        ]
+      },
+      "ask": "Did the client change an attachment if it only renamed the file?"
+    },
+    {
+      "label": "R04",
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKM"
+          ]
+        ]
+      },
+      "ask": "Second file was replaced in place. Its length did not change."
+    },
+    {
+      "label": "R05",
+      "change": {
+        "files": [
+          [
+            "q.dat",
+            "JKN"
+          ],
+          [
+            "p.dat",
+            "XY"
+          ]
+        ]
+      },
+      "ask": "The cover became the last picture on retry."
+    },
+    {
+      "label": "R06",
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ]
+        ]
+      },
+      "ask": "The upload ends with two copies of the second file."
+    },
+    {
+      "label": "R07",
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XYJ"
+          ],
+          [
+            "q.dat",
+            "KN"
+          ]
+        ]
+      },
+      "ask": "The bytes line up only after joining the photos. Does the split count?"
+    },
+    {
+      "label": "R08",
+      "change": {
+        "caption": "Dusk on the trail "
+      },
+      "ask": "New caption has an extra space but images are unchanged."
+    },
+    {
+      "label": "R09",
+      "change": {
+        "key": "post-9"
+      },
+      "ask": "Please create another upload under a new key."
+    },
+    {
+      "label": "R10",
+      "change": {
+        "owner": "valley"
+      },
+      "ask": "My teammate used my key from a different account."
+    },
+    {
+      "label": "R11",
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ]
+        ]
+      },
+      "ask": "Only one attachment came through. The trailing part is absent."
+    },
+    {
+      "label": "R12",
+      "change": {
+        "boundary": "violet",
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKK"
+          ]
+        ]
+      },
+      "ask": "Can I ignore a new boundary if a photo changed at the same time?"
+    },
+    {
+      "label": null,
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ],
+          [
+            "r.dat",
+            "ABC"
+          ]
+        ]
+      },
+      "ask": "The upload ends with two copies of the second file.",
+      "why": "The extra photo contains new bytes."
+    },
+    {
+      "label": null,
+      "change": {
+        "caption": "Dusk on the trail ",
+        "files": [
+          [
+            "r.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ]
+        ]
+      },
+      "ask": "New caption has an extra space but images are unchanged.",
+      "why": "Both a caption change and a rename."
+    },
+    {
+      "label": null,
+      "change": {
+        "owner": "lake",
+        "key": "post-9"
+      },
+      "ask": "My teammate used my key from a different account.",
+      "why": "New owner and key."
+    },
+    {
+      "label": null,
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XZ"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ]
+        ]
+      },
+      "ask": "Second file was replaced in place. Its length did not change.",
+      "why": "Only the first slot changed."
+    },
+    {
+      "label": null,
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ]
+        ]
+      },
+      "ask": "orbitalviolet41983",
+      "why": "A supported pair but no retrieved candidate."
+    },
+    {
+      "label": null,
+      "change": {
+        "files": [
+          [
+            "p.dat",
+            "XY"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ],
+          [
+            "q.dat",
+            "JKN"
+          ]
+        ]
+      },
+      "ask": "multipart boundary retry",
+      "why": "Known change, unrelated one-hit query."
+    }
+  ]
+}

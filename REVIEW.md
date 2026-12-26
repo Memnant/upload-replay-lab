@@ -2,6 +2,8 @@
 
 An agent proposes a response after the first write completed. The caller knows which change occurred. The reviewer checks the supplied evidence against that case and the proposed response against the fixture contract. It does not execute a write.
 
+If the case is unknown and you have both sets of synthetic fields, use [paired lookup](PAIR.md). A receipt with multiple hits is rejected by the single-answer reviewer.
+
 ## Try three independent mistakes
 
 From the repository root, run `pnpm install --frozen-lockfile --ignore-scripts` once. Node.js 22.14 or later is required. These examples all ask about R06, where a second copy of an existing photo was added.
@@ -38,7 +40,7 @@ A saved bundle **contains your question**. Use synthetic text. Without `--save`,
 
 ## Consume the JSON
 
-- **0** means all checks agree for this fixture. Read `evidence.source`, `evidence.locator` and `evidence.text` for the full returned card. The CLI's verified citation appears under `citation`.
+- **0** means all checks agree for this fixture. Read `evidence.source`, `evidence.locator` and `evidence.text` for the full card read back from the pinned image. Check `evidence.receiptSpan` and `evidence.receiptCoversObject` to see how much of the original object the search covered. The CLI's verified citation appears under `citation`.
 - **2** means a completed review with one or more reasons. Ask for a corrected decision or another card. A search match of `partial` alone is neither an approval nor a reason to reject.
 - **1** means the review did not complete. A bad argument, missing dependency, unreadable bundle or occupied output path can all cause this. `receiptVerified` is `null`. Never infer approval from a failed command.
 

@@ -1,0 +1,72 @@
+{
+  "schema": "upload-replay-analogy/v1",
+  "selected": true,
+  "rank": 6,
+  "objectId": "sha256-05d1cf881d5cabe4eb934dd30b17bcc21f637b1cf13c78f29f57f80653163572",
+  "pattern": {
+    "changed": [
+      "boundary"
+    ],
+    "names": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "bodies": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "slots": [
+      "same",
+      "same"
+    ],
+    "joinedEqual": true
+  },
+  "ranking": [
+    "R08",
+    "R07",
+    "R12",
+    "R03",
+    "R04",
+    "R02",
+    "R06",
+    "R01"
+  ],
+  "receiptVerified": true,
+  "match": "partial",
+  "receiptId": "qr_1bcbd40b2e5047a698717cbc",
+  "integrity": "record-and-replay",
+  "citation": {
+    "version": "knolo-verified-answer-v1",
+    "bundleSha256": "sha256-4ae591ccae02e6d36c8d9e2d698af3345a092207f1dc8133a9462b0829c04fb9",
+    "pack": {
+      "byteSha256": "618e97a98240c52c2b232278f07cd978b75d4af1317a51bfee183c3971d894f2",
+      "stateRoot": "sha256-7ac18e4875e4c28b7d8fa3e23166d0e7af4a921d7e129e7228fd3db680284405"
+    }
+  },
+  "evidence": {
+    "case": "R02",
+    "source": "cards/r02-boundary.md",
+    "locator": "lines 1-12",
+    "objectId": "sha256-05d1cf881d5cabe4eb934dd30b17bcc21f637b1cf13c78f29f57f80653163572",
+    "receiptSpan": {
+      "start": 0,
+      "end": 858
+    },
+    "objectBytes": 858,
+    "receiptCoversObject": true,
+    "textSource": "pinned-knolo-get",
+    "text": "# R02 | A fresh multipart boundary on a retry\n\nExpected action: REPLAY. Re-encoding the same fields can change the delimiter throughout the wire body. The individual parts still have identical bytes. Parse the form before comparing business input. A raw request digest needlessly rejects this retry.\n\nTest contract: album creation after a successful first write. Each submission key belongs to one authenticated owner. Filenames are cosmetic. Captions and ordered photo bytes, including repeated values, are meaningful.\n\nSaved: north / create-17 / \"Showcase\" / front.txt=\"A\", side.txt=\"BC\"\nNext: north / create-17 / \"Showcase\" / front.txt=\"A\", side.txt=\"BC\"\nWire body changed: yes.\nFailed shortcuts: Wire bytes.\nReproduce: node scripts/experiment.mjs --check, then inspect results/observations.json for R02."
+  }
+}

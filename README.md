@@ -12,9 +12,20 @@ node scripts/experiment.mjs --check
 
 Those commands use only Node.js 22.14+ built-ins. The lab builds a real request body and reads it with `Request.formData()`. No request leaves the process. The strings stand in for tiny binary attachments. No real photos or service accounts are needed.
 
+## Find a card without a case label
+
+The retry has a different delimiter. The first hit is a caption card. Can the client find the right evidence among eight verified results? Try the [paired lookup](PAIR.md) with a saved receipt.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+node scripts/match.mjs --pair examples/delimiter.json --receipt results/delimiter.receipt.json
+```
+
+The [result](results/delimiter.selection.json) selects the sixth card, R02. Only the boundary changed. Both file slots still match. The selector compares patterns in synthetic parsed fields, then abstains if the lookup has no unique supporting example. No proposed action is needed.
+
 ## Review a single answer
 
-After `pnpm install --frozen-lockfile --ignore-scripts`, try the same proposal with two different receipts. The second command intentionally exits 2.
+After installing the dependencies, try the same proposal with two different receipts. The second command intentionally exits 2.
 
 ```sh
 node scripts/review.mjs --case R06 --action conflict --receipt pack/receipts/R06.json
@@ -23,7 +34,7 @@ node scripts/review.mjs --case R06 --action conflict --receipt pack/receipts/R05
 
 Both receipts verify. Both cards call for a conflict. Only R06 explains the extra copy. The [review command](REVIEW.md) returns three independent checks, the actual evidence text and a Knolo citation. It can also search the pinned image, export a fresh receipt and review it in one local run.
 
-I tried [12 differently worded questions](results/questions.json) with the same pack. All 12 receipts verified. Seven first results were the intended card. Two of the five misses would pass an action-only check. Run `pnpm test:local` to repeat the experiment.
+A second run used [12 differently worded questions](results/questions.json) with the same pack. All 12 receipts verified. Seven first results were the intended card. Two of the five misses would pass an action-only check. Run `pnpm test:local` to repeat the experiment.
 
 ![Comparison of all 11 methods across 12 multipart pairs](results/cases.svg)
 

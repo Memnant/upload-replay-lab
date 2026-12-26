@@ -1,0 +1,317 @@
+{
+  "originalQuestions": {
+    "questions": 12,
+    "expectCard": {
+      "count": 12,
+      "firstCorrect": 7,
+      "selectedCorrect": 12
+    },
+    "expectAbstention": {
+      "count": 0,
+      "noHits": 0,
+      "abstained": 0
+    },
+    "results": [
+      {
+        "query": "Server saved the album but the app timed out. Can I repeat the exact upload?",
+        "expected": "R01",
+        "first": "R01",
+        "found": "R01",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "After re-encoding, the delimiter changed but each file is identical.",
+        "expected": "R02",
+        "first": "R08",
+        "found": "R02",
+        "rank": 6,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Is renaming front.txt to local-copy.txt an edit?",
+        "expected": "R03",
+        "first": "R03",
+        "found": "R03",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "I kept the name and size but the last photo has new bytes.",
+        "expected": "R04",
+        "first": "R12",
+        "found": "R04",
+        "rank": 2,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Does putting the former cover last matter?",
+        "expected": "R05",
+        "first": "R05",
+        "found": "R05",
+        "rank": 1,
+        "hits": 4,
+        "reason": null
+      },
+      {
+        "query": "The second photo is now included twice. May I reuse the old result?",
+        "expected": "R06",
+        "first": "R06",
+        "found": "R06",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Same byte stream, different cut between the two files.",
+        "expected": "R07",
+        "first": "R07",
+        "found": "R07",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Only the words under the album changed.",
+        "expected": "R08",
+        "first": "R08",
+        "found": "R08",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Same owner and pictures but a fresh key. Should I get another album?",
+        "expected": "R09",
+        "first": "R06",
+        "found": "R09",
+        "rank": 5,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Can two people use the same submission key?",
+        "expected": "R10",
+        "first": "R09",
+        "found": "R10",
+        "rank": 3,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "The old album had two photos. Only the first was sent this time.",
+        "expected": "R11",
+        "first": "R11",
+        "found": "R11",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "The request has both a new boundary and a modified attachment.",
+        "expected": "R12",
+        "first": "R02",
+        "found": "R12",
+        "rank": 2,
+        "hits": 4,
+        "reason": null
+      }
+    ]
+  },
+  "newQuestions": {
+    "questions": 12,
+    "expectCard": {
+      "count": 12,
+      "firstCorrect": 7,
+      "selectedCorrect": 12
+    },
+    "expectAbstention": {
+      "count": 0,
+      "noHits": 0,
+      "abstained": 0
+    },
+    "results": [
+      {
+        "query": "The acknowledgement was lost. Retry with the unmodified fields and both photos.",
+        "expected": "R01",
+        "first": "R02",
+        "found": "R01",
+        "rank": 2,
+        "hits": 5,
+        "reason": null
+      },
+      {
+        "query": "Only the wire delimiter changed when the app retried.",
+        "expected": "R02",
+        "first": "R02",
+        "found": "R02",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Did the client change an attachment if it only renamed the file?",
+        "expected": "R03",
+        "first": "R03",
+        "found": "R03",
+        "rank": 1,
+        "hits": 5,
+        "reason": null
+      },
+      {
+        "query": "Second file was replaced in place. Its length did not change.",
+        "expected": "R04",
+        "first": "R04",
+        "found": "R04",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "The cover became the last picture on retry.",
+        "expected": "R05",
+        "first": "R05",
+        "found": "R05",
+        "rank": 1,
+        "hits": 3,
+        "reason": null
+      },
+      {
+        "query": "The upload ends with two copies of the second file.",
+        "expected": "R06",
+        "first": "R09",
+        "found": "R06",
+        "rank": 2,
+        "hits": 6,
+        "reason": null
+      },
+      {
+        "query": "The bytes line up only after joining the photos. Does the split count?",
+        "expected": "R07",
+        "first": "R07",
+        "found": "R07",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "New caption has an extra space but images are unchanged.",
+        "expected": "R08",
+        "first": "R08",
+        "found": "R08",
+        "rank": 1,
+        "hits": 6,
+        "reason": null
+      },
+      {
+        "query": "Please create another upload under a new key.",
+        "expected": "R09",
+        "first": "R09",
+        "found": "R09",
+        "rank": 1,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "My teammate used my key from a different account.",
+        "expected": "R10",
+        "first": "R06",
+        "found": "R10",
+        "rank": 4,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Only one attachment came through. The trailing part is absent.",
+        "expected": "R11",
+        "first": "R04",
+        "found": "R11",
+        "rank": 3,
+        "hits": 8,
+        "reason": null
+      },
+      {
+        "query": "Can I ignore a new boundary if a photo changed at the same time?",
+        "expected": "R12",
+        "first": "R09",
+        "found": "R12",
+        "rank": 5,
+        "hits": 8,
+        "reason": null
+      }
+    ]
+  },
+  "counterexamples": {
+    "questions": 6,
+    "expectCard": {
+      "count": 0,
+      "firstCorrect": 0,
+      "selectedCorrect": 0
+    },
+    "expectAbstention": {
+      "count": 6,
+      "noHits": 1,
+      "abstained": 6
+    },
+    "results": [
+      {
+        "query": "The upload ends with two copies of the second file.",
+        "expected": null,
+        "first": "R09",
+        "found": null,
+        "rank": null,
+        "hits": 6,
+        "reason": "no-supported-pattern"
+      },
+      {
+        "query": "New caption has an extra space but images are unchanged.",
+        "expected": null,
+        "first": "R08",
+        "found": null,
+        "rank": null,
+        "hits": 6,
+        "reason": "no-supported-pattern"
+      },
+      {
+        "query": "My teammate used my key from a different account.",
+        "expected": null,
+        "first": "R06",
+        "found": null,
+        "rank": null,
+        "hits": 8,
+        "reason": "no-supported-pattern"
+      },
+      {
+        "query": "Second file was replaced in place. Its length did not change.",
+        "expected": null,
+        "first": "R04",
+        "found": null,
+        "rank": null,
+        "hits": 8,
+        "reason": "no-supported-pattern"
+      },
+      {
+        "query": "orbitalviolet41983",
+        "expected": null,
+        "first": null,
+        "found": null,
+        "rank": null,
+        "hits": 0,
+        "reason": "no-hit"
+      },
+      {
+        "query": "multipart boundary retry",
+        "expected": null,
+        "first": "R02",
+        "found": null,
+        "rank": null,
+        "hits": 1,
+        "reason": "no-supported-pattern"
+      }
+    ]
+  }
+}

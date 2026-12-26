@@ -1,0 +1,34 @@
+{
+  "before": {
+    "owner": "ridge",
+    "key": "post-7",
+    "boundary": "delta-53",
+    "caption": "Dusk on the trail",
+    "files": [
+      [
+        "p.dat",
+        "XY"
+      ],
+      [
+        "q.dat",
+        "JKN"
+      ]
+    ]
+  },
+  "after": {
+    "owner": "ridge",
+    "key": "post-7",
+    "boundary": "delta-53",
+    "caption": "Dusk on the trail",
+    "files": [
+      [
+        "p.dat",
+        "XYJ"
+      ],
+      [
+        "q.dat",
+        "KN"
+      ]
+    ]
+  }
+}

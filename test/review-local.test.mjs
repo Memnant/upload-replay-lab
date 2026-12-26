@@ -32,6 +32,9 @@ test('all twelve checked-in bundles resolve to the exact generated evidence', as
       assert.equal(result.receiptVerified, true);
       assert.equal(result.accepted, true);
       assert.equal(result.evidence.case, row.id);
+      assert.equal(result.evidence.textSource, 'pinned-knolo-get');
+      assert.equal(result.evidence.receiptCoversObject, true);
+      assert.deepEqual(result.evidence.receiptSpan, { start: 0, end: result.evidence.objectBytes });
       assert.equal(result.evidence.source, 'cards/' + row.id.toLowerCase() + '-' + row.slug + '.md');
       assert.equal(
         result.evidence.text,
@@ -70,6 +73,19 @@ test('one fresh redacted lookup can be reviewed again without overwriting the fi
     assert.deepEqual(cli(0, ...expected, '--receipt', path), result);
     assert.equal(cli(1, ...args).accepted, false);
     assert.deepEqual(readFileSync(path), first);
+  } finally {
+    w.clean();
+  }
+});
+
+test('noncanonical search text reviews the same card and saves the tool’s query', () => {
+  const w = sandbox();
+  try {
+    const path = w.local('normalized.json');
+    const result = cli(0, ...expected, '--query', '  third  copy\u3000added\u00a0to album ', '--save', path);
+    assert.equal(result.evidence.case, 'R06');
+    assert.equal(JSON.parse(readFileSync(path)).receipt.query, 'third copy added to album');
+    assert.deepEqual(cli(0, ...expected, '--receipt', path), result);
   } finally {
     w.clean();
   }
