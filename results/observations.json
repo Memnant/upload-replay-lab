@@ -1,0 +1,709 @@
+{
+  "schema": 1,
+  "saved": "album-42",
+  "before": {
+    "owner": "north",
+    "key": "create-17",
+    "caption": "Showcase",
+    "files": [
+      {
+        "name": "front.txt",
+        "size": 1,
+        "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+        "hex": "41"
+      },
+      {
+        "name": "side.txt",
+        "size": 2,
+        "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+        "hex": "4243"
+      }
+    ],
+    "wire": {
+      "sha256": "812afce1edc1213ac40956982281ab2e9e44aff1b7488971f7ea8286c135eb79",
+      "size": 338,
+      "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+    }
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "slug": "identical",
+      "expected": "replay",
+      "title": "Exact duplicate after an acknowledgement timeout",
+      "query": "lost response exact duplicate",
+      "lesson": "A lost response does not establish whether the first write committed. In this fixture it did. Return the saved album ID when the owner, key, caption and every ordered file agree. This is the positive control.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "812afce1edc1213ac40956982281ab2e9e44aff1b7488971f7ea8286c135eb79",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "replay",
+        "Name and size": "replay",
+        "First photo": "replay",
+        "Joined bytes": "replay",
+        "Sorted list": "replay",
+        "Distinct set": "replay",
+        "Photos only": "replay",
+        "Key alone": "replay",
+        "Ignore key": "replay",
+        "Ignore owner": "replay",
+        "Scoped manifest": "replay"
+      },
+      "misses": []
+    },
+    {
+      "id": "R02",
+      "slug": "boundary",
+      "expected": "replay",
+      "title": "A fresh multipart boundary on a retry",
+      "query": "multipart boundary retry",
+      "lesson": "Re-encoding the same fields can change the delimiter throughout the wire body. The individual parts still have identical bytes. Parse the form before comparing business input. A raw request digest needlessly rejects this retry.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "f8841d1270672e9f49202f313c55d75240f5757ad2be8ef83c83d9e50dbdf681",
+          "size": 338,
+          "body": "--Paper-02\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-02\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-02\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-02--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "replay",
+        "First photo": "replay",
+        "Joined bytes": "replay",
+        "Sorted list": "replay",
+        "Distinct set": "replay",
+        "Photos only": "replay",
+        "Key alone": "replay",
+        "Ignore key": "replay",
+        "Ignore owner": "replay",
+        "Scoped manifest": "replay"
+      },
+      "misses": [
+        "Wire bytes"
+      ]
+    },
+    {
+      "id": "R03",
+      "slug": "filename",
+      "expected": "replay",
+      "title": "Renamed file with unchanged content",
+      "query": "renamed filename unchanged",
+      "lesson": "The client renamed a file. This product never displays or stores the supplied filename, so the client name is irrelevant. For a document archive that shows original names, include that field in the contract and reverse this expectation.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "local-copy.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "67f614fdce7b6550cbebda8f5d5ccd5ea5c447e4292245b9935a0f210c6c7fb1",
+          "size": 343,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"local-copy.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "conflict",
+        "First photo": "replay",
+        "Joined bytes": "replay",
+        "Sorted list": "replay",
+        "Distinct set": "replay",
+        "Photos only": "replay",
+        "Key alone": "replay",
+        "Ignore key": "replay",
+        "Ignore owner": "replay",
+        "Scoped manifest": "replay"
+      },
+      "misses": [
+        "Wire bytes",
+        "Name and size"
+      ]
+    },
+    {
+      "id": "R04",
+      "slug": "replacement",
+      "expected": "conflict",
+      "title": "Silent replacement under the same name and size",
+      "query": "same size replacement second attachment",
+      "lesson": "Only the final byte of the second attachment changed. A filename and length check misses it. So does inspecting only the first photo. Compare the bytes of every file, or compute a server-side digest per part while staging its contents.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "24349c8054862cb8cbd4d857d096943e21434041ea744799074e2e28e753c14c",
+            "hex": "4244"
+          }
+        ],
+        "wire": {
+          "sha256": "59537db330f792bc8685c9724a749f32b186b37da70c2dd738b7bffbb5fbdf96",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBD\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "replay",
+        "First photo": "replay",
+        "Joined bytes": "conflict",
+        "Sorted list": "conflict",
+        "Distinct set": "conflict",
+        "Photos only": "conflict",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "Name and size",
+        "First photo",
+        "Key alone",
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R05",
+      "slug": "cover",
+      "expected": "conflict",
+      "title": "Reordered photos change the album cover",
+      "query": "reordered album cover",
+      "lesson": "The first photo is the cover. Sorting the file records hides an observable edit. Read all values for the repeated field in arrival order and test that the first slot remains first. Unordered attachments would need a different rule.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          },
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          }
+        ],
+        "wire": {
+          "sha256": "b99260ea16c888cb3a056cefdd4d6ef166bbee82d12826c16faa01911128de3a",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "conflict",
+        "First photo": "conflict",
+        "Joined bytes": "conflict",
+        "Sorted list": "replay",
+        "Distinct set": "replay",
+        "Photos only": "conflict",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "Sorted list",
+        "Distinct set",
+        "Key alone",
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R06",
+      "slug": "multiplicity",
+      "expected": "conflict",
+      "title": "An extra copy of the same repeated field",
+      "query": "multiplicity duplicate repeated field",
+      "lesson": "The second file is deliberately used twice. A set would collapse the extra occurrence and falsely replay the old album. Preserve the count even if another product allows files in any order. A multiset is different from a set.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "7d70bb163168579bc06d72d136485848243346490447ed6d1e78484df43f9613",
+          "size": 464,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "conflict",
+        "First photo": "replay",
+        "Joined bytes": "conflict",
+        "Sorted list": "conflict",
+        "Distinct set": "replay",
+        "Photos only": "conflict",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "First photo",
+        "Distinct set",
+        "Key alone",
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R07",
+      "slug": "split",
+      "expected": "conflict",
+      "title": "File boundaries disappear in concatenation",
+      "query": "concatenation split ABC",
+      "lesson": "Both lists concatenate to ABC. The original split was A then BC. The new split is AB then C. The same flat byte string describes two different albums. Keep each file as a separate record, with its own length and digest.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 2,
+            "sha256": "38164fbd17603d73f696b8b4d72664d735bb6a7c88577687fd2ae33fd6964153",
+            "hex": "4142"
+          },
+          {
+            "name": "side.txt",
+            "size": 1,
+            "sha256": "6b23c0d5f35d1b11f9b683f0b0a617355deb11277d91ae091d399c655b87940d",
+            "hex": "43"
+          }
+        ],
+        "wire": {
+          "sha256": "35146f0c34f097661ee07fa9001c57aa795d2c2e4df9ad3ee4b3969ba3ce38a0",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nAB\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "conflict",
+        "First photo": "conflict",
+        "Joined bytes": "replay",
+        "Sorted list": "conflict",
+        "Distinct set": "conflict",
+        "Photos only": "conflict",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "Joined bytes",
+        "Key alone",
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R08",
+      "slug": "caption",
+      "expected": "conflict",
+      "title": "Caption changed while the photos stayed fixed",
+      "query": "modified caption text",
+      "lesson": "The visible caption changed. Comparing only file contents discards that edit. Define how text fields compare and include them with the file list. Here a caption is exact UTF-8 text, including spaces.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Workshop",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "712efd217586d6d101b661dc4ba0ed47ec11fc60fb420bc1770e0c9988f9ed8a",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nWorkshop\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "conflict",
+        "First photo": "conflict",
+        "Joined bytes": "conflict",
+        "Sorted list": "conflict",
+        "Distinct set": "conflict",
+        "Photos only": "replay",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "Photos only",
+        "Key alone",
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R09",
+      "slug": "intent",
+      "expected": "create",
+      "title": "A new submission with exactly the same photos",
+      "query": "second intention new submission",
+      "lesson": "A second intention gets a new submission key even when the two wire bodies are identical. This product allows identical albums. A content-only index would incorrectly return the earlier album. A separate business uniqueness rule could still limit creation.",
+      "after": {
+        "owner": "north",
+        "key": "create-18",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "812afce1edc1213ac40956982281ab2e9e44aff1b7488971f7ea8286c135eb79",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "create",
+        "Name and size": "create",
+        "First photo": "create",
+        "Joined bytes": "create",
+        "Sorted list": "create",
+        "Distinct set": "create",
+        "Photos only": "create",
+        "Key alone": "create",
+        "Ignore key": "replay",
+        "Ignore owner": "create",
+        "Scoped manifest": "create"
+      },
+      "misses": [
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R10",
+      "slug": "owner",
+      "expected": "create",
+      "title": "A different account reuses a submission key",
+      "query": "account owner isolation",
+      "lesson": "The authenticated owner changed. Scope the lookup to the caller before comparing input or returning any previous resource. Use a trusted server-side identity. The owner in this fixture is test context outside the multipart body.",
+      "after": {
+        "owner": "south",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "768921a22b8e190c2cfafeb0688f0d58a5f76ee4c7fb369758a208c7ba5e9acb",
+            "hex": "4243"
+          }
+        ],
+        "wire": {
+          "sha256": "812afce1edc1213ac40956982281ab2e9e44aff1b7488971f7ea8286c135eb79",
+          "size": 338,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBC\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "create",
+        "Name and size": "create",
+        "First photo": "create",
+        "Joined bytes": "create",
+        "Sorted list": "create",
+        "Distinct set": "create",
+        "Photos only": "create",
+        "Key alone": "create",
+        "Ignore key": "create",
+        "Ignore owner": "replay",
+        "Scoped manifest": "create"
+      },
+      "misses": [
+        "Ignore owner"
+      ]
+    },
+    {
+      "id": "R11",
+      "slug": "missing",
+      "expected": "conflict",
+      "title": "A missing trailing photo",
+      "query": "missing trailing photo",
+      "lesson": "Reading just the first repeated value makes the retry look complete. Count all parts before comparing the lists. An album with a single photo is valid here, but it differs from the two photos already saved.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          }
+        ],
+        "wire": {
+          "sha256": "e617594a9d99a657cf11f1209a9d35fc6ff0105550c3575a139dbf35508bdffb",
+          "size": 212,
+          "body": "--Paper-01\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-01\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-01--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "conflict",
+        "First photo": "replay",
+        "Joined bytes": "conflict",
+        "Sorted list": "conflict",
+        "Distinct set": "conflict",
+        "Photos only": "conflict",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "First photo",
+        "Key alone",
+        "Ignore key"
+      ]
+    },
+    {
+      "id": "R12",
+      "slug": "mixed",
+      "expected": "conflict",
+      "title": "A new delimiter and a real edit arrive together",
+      "query": "delimiter real edit together",
+      "lesson": "Treat a new delimiter as an encoding detail, then continue checking the content. This mixed case catches a misguided fix that permits every re-encoded request without examining the last part.",
+      "after": {
+        "owner": "north",
+        "key": "create-17",
+        "caption": "Showcase",
+        "files": [
+          {
+            "name": "front.txt",
+            "size": 1,
+            "sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+            "hex": "41"
+          },
+          {
+            "name": "side.txt",
+            "size": 2,
+            "sha256": "d5a79707c0bb522e0de814a42fc80baa78e3bec1267720418c8c4c019d53a1fa",
+            "hex": "4245"
+          }
+        ],
+        "wire": {
+          "sha256": "8faad0a1f7ea79a6f4b72132d9feeca842d6c23341f32ba158207b8acc8618c0",
+          "size": 338,
+          "body": "--Paper-03\r\nContent-Disposition: form-data; name=\"caption\"\r\n\r\nShowcase\r\n--Paper-03\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"front.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nA\r\n--Paper-03\r\nContent-Disposition: form-data; name=\"photos\"; filename=\"side.txt\"\r\nContent-Type: application/octet-stream\r\n\r\nBE\r\n--Paper-03--\r\n"
+        }
+      },
+      "results": {
+        "Wire bytes": "conflict",
+        "Name and size": "replay",
+        "First photo": "replay",
+        "Joined bytes": "conflict",
+        "Sorted list": "conflict",
+        "Distinct set": "conflict",
+        "Photos only": "conflict",
+        "Key alone": "replay",
+        "Ignore key": "create",
+        "Ignore owner": "conflict",
+        "Scoped manifest": "conflict"
+      },
+      "misses": [
+        "Name and size",
+        "First photo",
+        "Key alone",
+        "Ignore key"
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "method": "Wire bytes",
+      "failed": [
+        "R02",
+        "R03"
+      ]
+    },
+    {
+      "method": "Name and size",
+      "failed": [
+        "R03",
+        "R04",
+        "R12"
+      ]
+    },
+    {
+      "method": "First photo",
+      "failed": [
+        "R04",
+        "R06",
+        "R11",
+        "R12"
+      ]
+    },
+    {
+      "method": "Joined bytes",
+      "failed": [
+        "R07"
+      ]
+    },
+    {
+      "method": "Sorted list",
+      "failed": [
+        "R05"
+      ]
+    },
+    {
+      "method": "Distinct set",
+      "failed": [
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "method": "Photos only",
+      "failed": [
+        "R08"
+      ]
+    },
+    {
+      "method": "Key alone",
+      "failed": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R11",
+        "R12"
+      ]
+    },
+    {
+      "method": "Ignore key",
+      "failed": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R11",
+        "R12"
+      ]
+    },
+    {
+      "method": "Ignore owner",
+      "failed": [
+        "R10"
+      ]
+    },
+    {
+      "method": "Scoped manifest",
+      "failed": []
+    }
+  ]
+}

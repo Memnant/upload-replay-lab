@@ -1,0 +1,42 @@
+{
+  "payloads": [
+    "A",
+    "BC",
+    "AB",
+    "C"
+  ],
+  "lengths": [
+    1,
+    2,
+    3
+  ],
+  "changes": {
+    "owner": [
+      "north",
+      "south"
+    ],
+    "key": [
+      "create-17",
+      "create-18"
+    ],
+    "caption": [
+      "Showcase",
+      "Workshop"
+    ],
+    "boundary": [
+      "Paper-01",
+      "Paper-02"
+    ],
+    "rename": [
+      false,
+      true
+    ]
+  },
+  "totals": {
+    "create": 2016,
+    "replay": 4,
+    "conflict": 668
+  },
+  "checked": 2688,
+  "errors": []
+}

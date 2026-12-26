@@ -1,0 +1,104 @@
+{
+  "version": "knolo-receipt-bundle-v1",
+  "type": "openclaw-knolo-query-v1",
+  "pack": {
+    "byteSha256": "618e97a98240c52c2b232278f07cd978b75d4af1317a51bfee183c3971d894f2",
+    "stateRoot": "sha256-7ac18e4875e4c28b7d8fa3e23166d0e7af4a921d7e129e7228fd3db680284405"
+  },
+  "principal": "box:reader",
+  "policy": {
+    "version": 1,
+    "default": "deny",
+    "rules": [
+      {
+        "effect": "allow",
+        "action": "query",
+        "principal": "box:reader",
+        "kind": "chunk"
+      },
+      {
+        "effect": "allow",
+        "action": "read",
+        "principal": "box:reader",
+        "kind": "chunk"
+      }
+    ]
+  },
+  "redacted": {
+    "caller": true
+  },
+  "receipt": {
+    "version": "openclaw-knolo-query-v1",
+    "receiptId": "qr_54c182fa1895433f8160cd4b",
+    "createdAt": "2026-12-26T07:29:04.544Z",
+    "imageId": "uploads",
+    "byteSha256": "618e97a98240c52c2b232278f07cd978b75d4af1317a51bfee183c3971d894f2",
+    "stateRoot": "sha256-7ac18e4875e4c28b7d8fa3e23166d0e7af4a921d7e129e7228fd3db680284405",
+    "query": "reordered album cover",
+    "match": "all",
+    "hitCount": 1,
+    "durationMs": 4,
+    "queryResult": {
+      "version": 1,
+      "stateRoot": "sha256-7ac18e4875e4c28b7d8fa3e23166d0e7af4a921d7e129e7228fd3db680284405",
+      "plan": {
+        "version": 1,
+        "source": "knowledge-image-v5",
+        "kind": "chunk",
+        "filters": [],
+        "search": null,
+        "limit": 1,
+        "textQuery": {
+          "mode": "all",
+          "terms": [
+            {
+              "text": "reordered",
+              "phrase": false
+            },
+            {
+              "text": "album",
+              "phrase": false
+            },
+            {
+              "text": "cover",
+              "phrase": false
+            }
+          ],
+          "rank": "relevance"
+        }
+      },
+      "planRoot": "sha256-47ec664f38c47d877bffcb86c65595fd5f73fc2623145e9a22453518f5b62b15",
+      "hits": [
+        {
+          "objectId": "sha256-dd3bb73aa0f5993d06b0d51ec43fa518481b791c6c3cf6ad1a4dc94ef3857519",
+          "kind": "chunk"
+        }
+      ],
+      "resultRoot": "sha256-23a64e277c7ac120c3d4fdc96123bcc92a3a9c038441f46def90aa1b25a69bf6"
+    },
+    "authorization": {
+      "version": 1,
+      "stateRoot": "sha256-7ac18e4875e4c28b7d8fa3e23166d0e7af4a921d7e129e7228fd3db680284405",
+      "policyRoot": "sha256-f8a22a5f1cc3700af15056343ba8372c80927fe5c618bd69a9ffeb46608df336",
+      "planRoot": "sha256-47ec664f38c47d877bffcb86c65595fd5f73fc2623145e9a22453518f5b62b15",
+      "principal": "box:reader",
+      "action": "query",
+      "decision": "allow",
+      "allowedHits": [
+        {
+          "objectId": "sha256-dd3bb73aa0f5993d06b0d51ec43fa518481b791c6c3cf6ad1a4dc94ef3857519",
+          "kind": "chunk"
+        }
+      ],
+      "deniedHits": [],
+      "authorizationRoot": "sha256-67dd0747f39539b4f01ba0bfeb8fee868b56ae8514bae22d863a1887fd30ec58"
+    },
+    "returned": [
+      {
+        "objectId": "sha256-dd3bb73aa0f5993d06b0d51ec43fa518481b791c6c3cf6ad1a4dc94ef3857519",
+        "start": 0,
+        "end": 901
+      }
+    ]
+  }
+}
