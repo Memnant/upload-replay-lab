@@ -23,6 +23,8 @@ node scripts/match.mjs --pair examples/delimiter.json --receipt results/delimite
 
 The [result](results/delimiter.selection.json) selects the sixth card, R02. Only the boundary changed. Both file slots still match. The selector compares patterns in synthetic parsed fields, then abstains if the lookup has no unique supporting example. No proposed action is needed.
 
+**Review it offline.** Open [results/delimiter.html](results/delimiter.html) from the checkout in a browser. Expand rows 1 and 6 to compare the change, the recorded excerpt range and the lesson read at the pin. [Preview](results/delimiter.png) · [Generate a report from another saved receipt](PAIR.md#share-an-offline-report).
+
 ## Review a single answer
 
 After installing the dependencies, try the same proposal with two different receipts. The second command intentionally exits 2.

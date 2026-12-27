@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>R02 matches at rank 6 · Upload Replay Lab</title>
+<style>* { box-sizing:border-box }
+:root { --ink:#172f36; --muted:#49616a; --line:#ccd6d5; --mint:#d9f3e9; --green:#055c4b; --rust:#9b3a19 }
+body { margin:0; background:#eef2f1; color:var(--ink); font:16px/1.5 'Segoe UI',Arial,sans-serif }
+main { max-width:1010px; margin:2.5rem auto; padding:0 clamp(1rem,4vw,3.3rem); background:#fff; box-shadow:0 6px 32px #1739330d }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1 { margin:.4rem 0 .8rem; font:normal clamp(2rem,4.4vw,3.4rem)/1.08 Georgia,serif; letter-spacing:-.035em }
+h2 { font-size:1.17rem }
+h2 span { margin-left:.6rem; color:var(--muted); font-size:.86rem; font-weight:500 }
+h3 { font-size:1rem; margin-bottom:.4rem }
+header,header strong,.lead,aside dl div { display:flex; align-items:center }
+header { justify-content:space-between; padding:1.25rem 0; border-bottom:2px solid; gap:.5rem; flex-wrap:wrap }
+header strong { font-size:1.12rem; gap:.75rem; letter-spacing:-.025em }
+i { display:inline-block; margin-left:4px; width:1.35rem; height:1rem; border:2px solid; background:var(--mint); box-shadow:-3px 3px #fff,-5px 5px var(--green); transform:translateY(-2px) }
+header span, .eyebrow, aside h2 { font-weight:700; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green) }
+header span { color:var(--muted) }
+.lead { justify-content:space-between; padding:2rem 0; gap:3rem }
+.lead p { line-height:1.6; max-width:59ch }
+.lead .contrast { margin-top:.9rem; font-size:.9rem; color:var(--muted); border-left:.18rem solid #cda08b; padding-left:.75rem; overflow-wrap:anywhere }
+.contrast strong { font-weight:600; color:var(--ink) }
+aside { flex:0 0 32%; padding:1rem 1.2rem; background:#f2f6f5; border-top:3px solid var(--green) }
+aside h2 { margin-bottom:.5rem }
+aside dl div { align-items:baseline; justify-content:space-between; gap:.75rem; font-size:.86rem; padding:.08rem 0 }
+aside dt { color:var(--muted) }
+aside dd { text-align:right; font-weight:600 }
+.hint { color:var(--muted); margin:.25rem 0 .95rem; font-size:.92rem }
+.hint span:not(.screen) { white-space:nowrap }
+.print { display:none }
+.hint b { padding-left:.5rem; font:700 1.13em monospace; color:var(--ink) }
+summary { cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary:focus-visible { outline:3px solid #0759ae; outline-offset:-3px }
+summary::after { content:'+'; font:1.4rem/1 monospace; text-align:center }
+details[open] > summary::after { content:'−' }
+.labels,.row summary { display:grid; grid-template-columns:2.6rem 1fr 17rem 1.15rem; align-items:center; column-gap:.5rem; padding:.64rem .75rem }
+.labels { font-size:.77rem; font-weight:600; color:#fff; background:var(--ink); text-align:center }
+.labels > :nth-child(2) { text-align:left }
+.tests { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); text-align:center }
+.tests b { font:700 1.05rem/1.4rem 'Consolas',monospace; display:inline-block; min-width:1.4rem; border-radius:50% }
+.same b { color:#35535c }
+.diff b { color:var(--rust); background:#ffeadf }
+.row { border-bottom:1px solid var(--line) }
+.row[open] { border:1px solid var(--ink) }
+.row summary:hover,.note summary:hover { background:#f2f6f5 }
+.rank, .card strong { font:600 .87rem/1.5 'Consolas',monospace; color:var(--muted) }
+.rank { text-align:center }
+.card { display:flex; align-items:baseline; font-size:.94rem; gap:1rem }
+.chosen summary,.chosen summary:hover { background:var(--mint); color:var(--green); font-weight:700; border-left:.3rem solid }
+.chosen :is(.card strong,.rank,.same b) { color:inherit }
+.chosen .rank { font-weight:800 }
+.inside { display:grid; gap:1.75rem; grid-template-columns:1fr 1fr; align-items:start; padding:1.25rem; font-size:.9rem; overflow-wrap:anywhere }
+.inside > * { min-width:0 }
+table { width:100%; border-collapse:collapse; table-layout:fixed; text-align:left; font-size:.85rem }
+caption { text-align:left; font-weight:700; margin-bottom:.45rem }
+th,td { padding:.31rem; border-bottom:1px solid var(--line); vertical-align:top }
+.disagree { color:var(--rust); background:#fff1e9 }
+code { font: .8rem/1.5 'Consolas',monospace; overflow-wrap:anywhere }
+.meta,footer { color:var(--muted); font-size:.84rem }
+.meta { margin:.7rem 0 .25rem }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.note { font-size:.94rem; border-bottom:1px solid var(--line) }
+.note:first-of-type { margin-top:1.5rem; border-top:2px solid var(--ink) }
+.note summary { display:flex; gap:.6rem; justify-content:space-between; padding:.8rem .75rem; font-weight:600 }
+.note[open] { padding-bottom:1rem }
+.note p { margin-bottom:.6rem; max-width:82ch }
+.ids dt { margin-top:.6rem; font-weight:600 }
+.ids dd { margin-bottom:.6rem }
+footer { padding:1.3rem 0 }
+@media (max-width:54rem) {
+  main { margin:0 auto }
+  .lead { gap:1.3rem }
+  .labels,.row summary { grid-template-columns:2rem 1fr 14rem 1rem; column-gap:.45rem; padding:.65rem .3rem }
+  .card { gap:.6rem }
+  .inside { padding:.85rem; gap:1rem }
+}
+@media (max-width:43rem) {
+  .lead { display:block; padding:1.35rem 0 }
+  aside { margin-top:1.2rem }
+  .inside { display:block }
+  .inside > div { margin-top:1rem }
+  .labels,.row summary { grid-template-columns:1.8rem minmax(0,1fr) 1rem; row-gap:.45rem }
+  .labels { font-size:.72rem }
+  .tests { grid-column:2; grid-row:2; max-width:22rem }
+  summary::after { grid-column:3; grid-row:1 }
+  .rank { align-self:start }
+  .chosen summary { border-left:0; border-bottom:3px solid }
+  .meta { overflow-wrap:anywhere }
+}
+@media (max-width:24rem) {
+  .labels,.row summary { column-gap:.22rem; padding:.64rem .15rem }
+  .tests { grid-column:1 / -1 }
+  .card { display:block }
+  .card strong { margin-right:.5rem }
+}
+@media (forced-colors:active) {
+  .labels,.chosen summary,.diff b { border:1px solid }
+  .chosen summary { border-width:3px }
+  .row summary:focus-visible,.note summary:focus-visible { outline-color:Highlight }
+}
+@media print {
+  .screen,.note:not([open]) { display:none }
+  .print { display:inline }
+  summary:focus-visible { outline:none }
+  footer { break-inside:avoid; padding:.85rem 0 }
+  footer code { font-size:.72rem }
+  body,main,.labels,aside { color:#111; background:white; box-shadow:none }
+  main { padding:0; margin:0 }
+  .labels,.row summary { grid-template-columns:2rem 1fr 14rem 1rem; padding:.36rem .1rem }
+  .lead { padding:1rem 0 }
+  .row,.note,aside { break-inside:avoid }
+  .chosen summary { border:2px solid }
+  summary::after { content:none !important }
+}
+</style></head>
+<body><main>
+<header><strong><i aria-hidden="true"></i>Upload Replay Lab</strong><span>Knolo · Receipt review</span></header>
+<section class="lead">
+<div><div class="eyebrow">One structural match</div>
+<h1>R02 matches at rank 6</h1><p>Re-encoding the same fields can change the delimiter throughout the wire body. The individual parts still have identical bytes. Parse the form before comparing business input. A raw request digest needlessly rejects this retry.</p><p class="contrast"><b>Why rank 1 differs</b><br>R08 changes the <strong>caption</strong>. This pair changes the <strong>boundary</strong>.</p></div>
+<aside><h2>Input pattern</h2><dl><div><dt>Fields</dt><dd>boundary</dd></div><div><dt>Names</dt><dd>A B → A B</dd></div><div><dt>Bodies</dt><dd>A B → A B</dd></div><div><dt>Slots</dt><dd>same, same</dd></div><div><dt>Joined</dt><dd>same</dd></div></dl></aside>
+</section>
+<section class="results">
+<h2>Search order <span>8 cards</span></h2>
+<p class="hint"><span class="screen">Open a row to compare it with the pair. </span><span><b>=</b> agrees</span> <span><b>×</b> differs</span></p>
+<div class="labels" aria-hidden="true"><span>Rank</span><span>Evidence</span><span class="tests"><span>Fields</span><span>Names</span><span>Bodies</span><span>Slots</span><span>Joined</span></span></div>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>1</span>
+<span class="card"><strong>R08</strong>Caption changed while the photos stayed fixed</span>
+<span class="tests"><span class="diff"><span class="sr">Fields differ</span><b aria-hidden="true">×</b></span><span class="same"><span class="sr">Names match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Bodies match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Slots match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Joined match</span><b aria-hidden="true">=</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 1 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R08</th></tr></thead>
+<tbody><tr class="disagree"><th scope="row">Fields</th><td>boundary</td><td>caption</td></tr><tr class=""><th scope="row">Names</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Slots</th><td>same, same</td><td>same, same</td></tr><tr class=""><th scope="row">Joined</th><td>same</td><td>same</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>The visible caption changed. Comparing only file contents discards that edit. Define how text fields compare and include them with the file list. Here a caption is exact UTF-8 text, including spaces.</p>
+<p class="meta">cards/r08-caption.md · lines 1-12<br>
+Recorded excerpt [0, 863) of 863 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-81b72176aed91eec9e2e7a27b926862f9944f33d8e76b9b7daae035628ba724e</code></div></div></details>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>2</span>
+<span class="card"><strong>R07</strong>File boundaries disappear in concatenation</span>
+<span class="tests"><span class="diff"><span class="sr">Fields differ</span><b aria-hidden="true">×</b></span><span class="same"><span class="sr">Names match</span><b aria-hidden="true">=</b></span><span class="diff"><span class="sr">Bodies differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Slots differ</span><b aria-hidden="true">×</b></span><span class="same"><span class="sr">Joined match</span><b aria-hidden="true">=</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 2 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R07</th></tr></thead>
+<tbody><tr class="disagree"><th scope="row">Fields</th><td>boundary</td><td>none</td></tr><tr class=""><th scope="row">Names</th><td>A B → A B</td><td>A B → A B</td></tr><tr class="disagree"><th scope="row">Bodies</th><td>A B → A B</td><td>A B → C D</td></tr><tr class="disagree"><th scope="row">Slots</th><td>same, same</td><td>resized, resized</td></tr><tr class=""><th scope="row">Joined</th><td>same</td><td>same</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>Both lists concatenate to ABC. The original split was A then BC. The new split is AB then C. The same flat byte string describes two different albums. Keep each file as a separate record, with its own length and digest.</p>
+<p class="meta">cards/r07-split.md · lines 1-12<br>
+Recorded excerpt [0, 879) of 879 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-df0d618196ebe3f2198af19aa4f0decb17c6a3d5a241e98882d1fe5a46a7c6ac</code></div></div></details>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>3</span>
+<span class="card"><strong>R12</strong>A new delimiter and a real edit arrive together</span>
+<span class="tests"><span class="same"><span class="sr">Fields match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Names match</span><b aria-hidden="true">=</b></span><span class="diff"><span class="sr">Bodies differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Slots differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Joined differ</span><b aria-hidden="true">×</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 3 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R12</th></tr></thead>
+<tbody><tr class=""><th scope="row">Fields</th><td>boundary</td><td>boundary</td></tr><tr class=""><th scope="row">Names</th><td>A B → A B</td><td>A B → A B</td></tr><tr class="disagree"><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A C</td></tr><tr class="disagree"><th scope="row">Slots</th><td>same, same</td><td>same, last-byte</td></tr><tr class="disagree"><th scope="row">Joined</th><td>same</td><td>different</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>Treat a new delimiter as an encoding detail, then continue checking the content. This mixed case catches a misguided fix that permits every re-encoded request without examining the last part.</p>
+<p class="meta">cards/r12-mixed.md · lines 1-12<br>
+Recorded excerpt [0, 870) of 870 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-38b2c9cb2547249f944942454105ae5d41082dd9691a21431c59e6c240f2838f</code></div></div></details>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>4</span>
+<span class="card"><strong>R03</strong>Renamed file with unchanged content</span>
+<span class="tests"><span class="diff"><span class="sr">Fields differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Names differ</span><b aria-hidden="true">×</b></span><span class="same"><span class="sr">Bodies match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Slots match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Joined match</span><b aria-hidden="true">=</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 4 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R03</th></tr></thead>
+<tbody><tr class="disagree"><th scope="row">Fields</th><td>boundary</td><td>none</td></tr><tr class="disagree"><th scope="row">Names</th><td>A B → A B</td><td>A B → C B</td></tr><tr class=""><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Slots</th><td>same, same</td><td>same, same</td></tr><tr class=""><th scope="row">Joined</th><td>same</td><td>same</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>The client renamed a file. This product never displays or stores the supplied filename, so the client name is irrelevant. For a document archive that shows original names, include that field in the contract and reverse this expectation.</p>
+<p class="meta">cards/r03-filename.md · lines 1-12<br>
+Recorded excerpt [0, 885) of 885 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-4c17576d26cb5dbc18128f4f50e2c236acaef34a13c51ee5e9d20f83b8a44963</code></div></div></details>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>5</span>
+<span class="card"><strong>R04</strong>Silent replacement under the same name and size</span>
+<span class="tests"><span class="diff"><span class="sr">Fields differ</span><b aria-hidden="true">×</b></span><span class="same"><span class="sr">Names match</span><b aria-hidden="true">=</b></span><span class="diff"><span class="sr">Bodies differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Slots differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Joined differ</span><b aria-hidden="true">×</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 5 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R04</th></tr></thead>
+<tbody><tr class="disagree"><th scope="row">Fields</th><td>boundary</td><td>none</td></tr><tr class=""><th scope="row">Names</th><td>A B → A B</td><td>A B → A B</td></tr><tr class="disagree"><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A C</td></tr><tr class="disagree"><th scope="row">Slots</th><td>same, same</td><td>same, last-byte</td></tr><tr class="disagree"><th scope="row">Joined</th><td>same</td><td>different</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>Only the final byte of the second attachment changed. A filename and length check misses it. So does inspecting only the first photo. Compare the bytes of every file, or compute a server-side digest per part while staging its contents.</p>
+<p class="meta">cards/r04-replacement.md · lines 1-12<br>
+Recorded excerpt [0, 920) of 920 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-c0a5052accafeb50257c7d190ae22a233600412c3a2432c94299638b07925519</code></div></div></details>
+<details class="row chosen">
+<summary><span class="rank"><span class="sr">Rank </span>6</span>
+<span class="card"><strong>R02</strong>A fresh multipart boundary on a retry</span>
+<span class="tests"><span class="same"><span class="sr">Fields match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Names match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Bodies match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Slots match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Joined match</span><b aria-hidden="true">=</b></span></span><span class="sr">Selected</span></summary>
+<div class="inside">
+<table><caption>Rank 6 · Selected</caption><thead><tr><th>Check</th><th>This pair</th><th>R02</th></tr></thead>
+<tbody><tr class=""><th scope="row">Fields</th><td>boundary</td><td>boundary</td></tr><tr class=""><th scope="row">Names</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Slots</th><td>same, same</td><td>same, same</td></tr><tr class=""><th scope="row">Joined</th><td>same</td><td>same</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>Re-encoding the same fields can change the delimiter throughout the wire body. The individual parts still have identical bytes. Parse the form before comparing business input. A raw request digest needlessly rejects this retry.</p>
+<p class="meta">cards/r02-boundary.md · lines 1-12<br>
+Recorded excerpt [0, 858) of 858 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-05d1cf881d5cabe4eb934dd30b17bcc21f637b1cf13c78f29f57f80653163572</code></div></div></details>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>7</span>
+<span class="card"><strong>R06</strong>An extra copy of the same repeated field</span>
+<span class="tests"><span class="diff"><span class="sr">Fields differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Names differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Bodies differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Slots differ</span><b aria-hidden="true">×</b></span><span class="diff"><span class="sr">Joined differ</span><b aria-hidden="true">×</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 7 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R06</th></tr></thead>
+<tbody><tr class="disagree"><th scope="row">Fields</th><td>boundary</td><td>none</td></tr><tr class="disagree"><th scope="row">Names</th><td>A B → A B</td><td>A B → A B B</td></tr><tr class="disagree"><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A B B</td></tr><tr class="disagree"><th scope="row">Slots</th><td>same, same</td><td>same, same, added</td></tr><tr class="disagree"><th scope="row">Joined</th><td>same</td><td>different</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>The second file is deliberately used twice. A set would collapse the extra occurrence and falsely replay the old album. Preserve the count even if another product allows files in any order. A multiset is different from a set.</p>
+<p class="meta">cards/r06-multiplicity.md · lines 1-12<br>
+Recorded excerpt [0, 918) of 918 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-1bd7b01be11d9e8f6e607be2bcf708a1fa8a52760e080eb003c04ccbe634efc5</code></div></div></details>
+<details class="row">
+<summary><span class="rank"><span class="sr">Rank </span>8</span>
+<span class="card"><strong>R01</strong>Exact duplicate after an acknowledgement timeout</span>
+<span class="tests"><span class="diff"><span class="sr">Fields differ</span><b aria-hidden="true">×</b></span><span class="same"><span class="sr">Names match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Bodies match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Slots match</span><b aria-hidden="true">=</b></span><span class="same"><span class="sr">Joined match</span><b aria-hidden="true">=</b></span></span><span class="sr">Different</span></summary>
+<div class="inside">
+<table><caption>Rank 8 · Different</caption><thead><tr><th>Check</th><th>This pair</th><th>R01</th></tr></thead>
+<tbody><tr class="disagree"><th scope="row">Fields</th><td>boundary</td><td>none</td></tr><tr class=""><th scope="row">Names</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Bodies</th><td>A B → A B</td><td>A B → A B</td></tr><tr class=""><th scope="row">Slots</th><td>same, same</td><td>same, same</td></tr><tr class=""><th scope="row">Joined</th><td>same</td><td>same</td></tr></tbody></table>
+<div><h3>From the pinned card</h3><p>A lost response does not establish whether the first write committed. In this fixture it did. Return the saved album ID when the owner, key, caption and every ordered file agree. This is the positive control.</p>
+<p class="meta">cards/r01-identical.md · lines 1-12<br>
+Recorded excerpt [0, 844) of 844 bytes · whole object<br>
+Lesson read separately with <code>knolo_get</code>.</p>
+<code>sha256-7faef0be2bcc649214b3eaa2a414dfcf942b6780e49d04eaaeb5e77cf63d2d68</code></div></div></details>
+</section>
+<details class="note"><summary>How to read the five checks</summary>
+<p><b>Fields</b> lists changes to owner, key, boundary and caption. <b>Names</b> and <b>Bodies</b> assign letters by first appearance, independently in each check and pair. A repeated letter means the same value. The arrow separates before from after.</p>
+<p><b>Slots</b> describes each position in the second list. A shorter list is visible in Names and Bodies. <b>Joined</b> compares all the file bytes before and after, ignoring where one file ends and another starts.</p>
+<p>Every mark compares the input pattern with a card pattern. A pair with different joined bytes can agree with a card that also has different joined bytes.</p></details>
+<details class="note"><summary>Receipt and image identifiers</summary>
+<p>The CLI verified the saved receipt and read each object at the pinned state before rendering. This snapshot cannot verify itself. Repeat the check with the original synthetic pair and receipt.</p>
+<dl class="ids"><dt>Receipt bundle</dt><dd><code>sha256-4ae591ccae02e6d36c8d9e2d698af3345a092207f1dc8133a9462b0829c04fb9</code></dd>
+<dt>Image bytes</dt><dd><code>618e97a98240c52c2b232278f07cd978b75d4af1317a51bfee183c3971d894f2</code></dd>
+<dt>State root</dt><dd><code>sha256-7ac18e4875e4c28b7d8fa3e23166d0e7af4a921d7e129e7228fd3db680284405</code></dd></dl>
+<code>node scripts/match.mjs --pair PAIR.json --receipt RECEIPT.json --report NEW.html</code></details>
+<footer><span class="print">Receipt bundle · <code>sha256-4ae591ccae02e6d36c8d9e2d698af3345a092207f1dc8133a9462b0829c04fb9</code><br></span>Local snapshot · Verified at generation time. A structural analogy cannot authorize an upload.</footer>
+</main></body></html>

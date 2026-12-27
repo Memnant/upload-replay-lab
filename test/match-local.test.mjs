@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { mount, readJSON, root, sandbox, writeJSON } from '../src/local.mjs';
@@ -68,7 +68,8 @@ test('a genuine short search receipt identifies a card without claiming it retur
         '--config', cfg, '--redact', '--out', path);
       return search.hits[5];
     });
-    const result = call('match', 0, ...example('delimiter'), '--receipt', path);
+    const report = tmp.local('brief.html');
+    const result = call('match', 0, ...example('delimiter'), '--receipt', path, '--report', report);
     const card = result.evidence;
     const raw = Buffer.from('source: ' + card.source + '\nlocator: ' + card.locator + '\n\n' + card.text);
     assert.equal(result.receiptVerified, true);
@@ -81,6 +82,10 @@ test('a genuine short search receipt identifies a card without claiming it retur
     assert.equal(card.objectBytes, raw.length);
     assert.ok(raw.length > 64);
     assert.deepEqual(Buffer.from(sixth.excerpt), raw.subarray(0, 64));
+    const html = readFileSync(report, 'utf8');
+    assert.ok(html.includes(`Recorded excerpt [0, 64) of ${raw.length} bytes · partial span`));
+    assert.ok(html.includes('Lesson read separately'));
+    assert.ok(!html.includes(ask));
   } finally {
     tmp.clean();
   }
@@ -132,4 +137,64 @@ test('no hit, unrelated single hit and input failure have distinct outcomes', ()
   const failed = call('match', 1, '--pair', 'private-name-that-does-not-exist', '--query', 'must-not-appear');
   assert.equal(failed.receiptVerified, null);
   assert.doesNotMatch(JSON.stringify(failed), /private-name|must-not-appear/);
+});
+
+test('a saved lookup yields the same report when every literal in the pair changes', () => {
+  const tmp = sandbox();
+  try {
+    const file = tmp.local('other-pair.json');
+    const before = {
+      owner: 'other-owner', key: 'another-key', caption: 'Late snow <on the ridge>',
+      boundary: 'first-marker', files: [['x.new', 'white'], ['y.new', 'bark']],
+    };
+    writeJSON(file, { before, after: { ...before, boundary: 'second-marker' } });
+    const receipt = join(root, 'results/delimiter.receipt.json');
+    const out = tmp.local('local-view.html');
+    const args = ['--pair', file, '--receipt', receipt, '--report', out];
+    const answer = call('match', 0, ...args);
+    assert.deepEqual(answer, readJSON(join(root, 'results/delimiter.selection.json')));
+    const html = readFileSync(out, 'utf8');
+    assert.equal(html, readFileSync(join(root, 'results/delimiter.html'), 'utf8'));
+    assert.ok(html.includes(answer.citation.bundleSha256));
+    assert.ok(html.includes(answer.objectId));
+    assert.equal(html.match(/<details class="row\b/g).length, 8);
+    assert.equal(html.match(/<details class="row chosen"/g).length, 1);
+    assert.match(html, /R08 changes the <strong>caption<\/strong>.*<strong>boundary<\/strong>/);
+    assert.doesNotMatch(html, /<script|<iframe|<link\b|https?:|other-owner|another-key|Late snow|first-marker|second-marker|x\.new|y\.new/i);
+    assert.ok(!html.includes(file) && !html.includes(readJSON(receipt).receipt.query));
+    assert.equal(call('match', 1, ...args).stage, 'report');
+    assert.equal(readFileSync(out, 'utf8'), html);
+  } finally {
+    tmp.clean();
+  }
+});
+
+test('reports distinguish an empty search from a rejected set and require verified output', () => {
+  const tmp = sandbox();
+  try {
+    const empty = tmp.local('empty.json');
+    const report = tmp.local('no-hits.html');
+    const args = example('new-photo');
+    const none = call('match', 2, ...args, '--query', 'emptycase94128', '--save', empty);
+    assert.equal(none.reason, 'no-hit');
+    call('match', 2, ...args, '--receipt', empty, '--report', report);
+    const html = readFileSync(report, 'utf8');
+    assert.match(html, /No cards returned/);
+    assert.doesNotMatch(html, /emptycase94128|<details class="row/);
+    const different = tmp.local('different.html');
+    const fixed = join(root, 'results/delimiter.receipt.json');
+    const miss = call('match', 2, ...args, '--receipt', fixed, '--report', different);
+    assert.equal(miss.reason, 'no-supported-pattern');
+    const rejected = readFileSync(different, 'utf8');
+    assert.match(rejected, /No matching card/);
+    assert.doesNotMatch(rejected, /row chosen/);
+    assert.equal(rejected.match(/<details class="row"/g).length, 8);
+    const untouched = tmp.local('never.html');
+    writeFileSync(empty, '{');
+    assert.equal(call('match', 1, ...args, '--receipt', empty, '--report', untouched).stage, 'lookup');
+    assert.equal(call('match', 1, ...args, '--query', 'test', '--report', untouched).stage, 'input');
+    assert.equal(existsSync(untouched), false);
+  } finally {
+    tmp.clean();
+  }
 });

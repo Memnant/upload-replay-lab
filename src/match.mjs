@@ -20,18 +20,20 @@ export function parsePairBytes(bytes) {
 }
 
 export function matchRequest(args) {
-  const { pair, ...options } = lookupArgs(args, ['pair']);
+  const { pair, report, ...options } = lookupArgs(args, ['pair', 'report']);
   assert.ok(pair?.trim());
+  // A colleague must be able to repeat the lookup from a saved receipt.
+  if (report !== undefined) assert.ok(options.receipt && /\.html$/i.test(report));
   const info = statSync(pair);
   assert.ok(info.isFile() && info.size <= 128 * 1024);
   const pattern = parsePairBytes(readFileSync(pair));
-  return { pattern, options };
+  return { pattern, options, report };
 }
 
 export async function withMatcher(use) {
   return withEvidence((lookup, data) => {
     const patterns = catalog(data);
-    return use(async ({ pattern, options }) => {
+    return use(async ({ pattern, options }, inspect) => {
       const { hits, ...proof } = await lookup(options, 8);
       const candidates = hits.map((card, i) => ({
         rank: i + 1,
@@ -41,7 +43,7 @@ export async function withMatcher(use) {
       const selection = select(pattern, candidates);
       const selected = selection.selected ? hits[selection.rank - 1] : null;
       if (selected) assert.equal(selected.objectId, selection.objectId);
-      return {
+      const answer = {
         schema: 'upload-replay-analogy/v1',
         ...selection,
         pattern,
@@ -49,6 +51,10 @@ export async function withMatcher(use) {
         ...proof,
         evidence: selected,
       };
+      // The report observes the same checked objects, in receipt order.
+      // Keep unselected card text out of the normal CLI response.
+      if (inspect) inspect(answer, candidates, hits);
+      return answer;
     });
   });
 }

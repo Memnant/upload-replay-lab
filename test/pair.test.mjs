@@ -5,6 +5,7 @@ import { readJSON, root } from '../src/local.mjs';
 import { run } from '../src/compare.mjs';
 import { catalog, select, describePair, scoreSelections } from '../src/pair.mjs';
 import { matchRequest, parsePairBytes } from '../src/match.mjs';
+import { reportHTML } from '../src/report.mjs';
 
 const fx = readJSON(join(root, 'test/changed-values.json'));
 const before = fx.base;
@@ -106,4 +107,24 @@ test('reject unsupported identifiers, ambiguous shapes and oversized examples be
   assert.throws(() => matchRequest([...flags, '--case', 'R07']));
   assert.throws(() => matchRequest([...flags, '--action', 'conflict']));
   assert.throws(() => matchRequest([...flags, '--pair', 'second.json']));
+  const saved = ['--pair', join(root, 'examples/split.json'), '--receipt', 'lookup.json'];
+  assert.throws(() => matchRequest([...saved, '--report', 'overwrite.json']));
+  assert.throws(() => matchRequest([...saved, '--report', 'x.html', '--report', 'y.html']));
+});
+
+test('the report cannot claim a winner if two candidates share the input pattern', () => {
+  // Renderer fixture only. All 12 actual pack patterns are distinct.
+  const answer = readJSON(join(root, 'results/delimiter.selection.json'));
+  const card = answer.evidence;
+  const hits = [card, { ...card, objectId: 'second-test-object' }];
+  const candidates = hits.map(({ objectId }, i) => ({ objectId, rank: i + 1, pattern: answer.pattern }));
+  const tied = {
+    ...answer, ranking: hits.map((h) => h.case), selected: false,
+    evidence: null, reason: 'ambiguous',
+  };
+  const html = reportHTML(tied, candidates, hits);
+  assert.match(html, /Multiple matches/);
+  assert.doesNotMatch(html, /row chosen/);
+  assert.throws(() => reportHTML({ ...tied, selected: true }, candidates, hits));
+  assert.throws(() => reportHTML({ ...tied, receiptVerified: false }, candidates, hits));
 });

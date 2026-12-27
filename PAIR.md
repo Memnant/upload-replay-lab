@@ -52,6 +52,23 @@ Both questions retrieve the same list. The [extra copy](examples/extra-copy.json
 
 This is a lookup aid for synthetic examples. It never submits files or authorizes retries. Use the separate [single-result reviewer](REVIEW.md) to check a proposed action for a known case.
 
+## Share an offline report
+
+Add `--report` to a saved-receipt lookup. Use a fresh file path. Try both commands with the **same receipt**. The second one intentionally exits 2.
+
+```sh
+node scripts/match.mjs --pair examples/delimiter.json --receipt results/delimiter.receipt.json --report retry.html
+node scripts/match.mjs --pair examples/new-photo.json --receipt results/delimiter.receipt.json --report new-photo.html
+```
+
+Open `retry.html` in a browser. Rank 1 changes the caption. Rank 6 agrees on all five checks. In `new-photo.html` the third file is new. Even the card about an extra copy fails the name and body checks. Both reports show the original search order. Each row opens with Enter or a click and shows the two patterns, the card lesson, the recorded byte span and the pinned object ID.
+
+![Eight candidates. Only R02 at rank 6 agrees on fields, names, bodies, slots and joined bytes.](results/delimiter.png)
+
+The [sample HTML](results/delimiter.html) works offline without JavaScript. The CLI renders it from the same verified lookup that produces the JSON. It includes the structural pattern, fixture lessons and evidence identifiers. It omits input values, query text and local paths. Patterns can still reveal relationships such as two identical files. Use synthetic examples only.
+
+The snapshot records a check at generation time. It can be edited. To check it independently, use the original pair, receipt and pinned image, run the first command again with another output name, and compare bytes. A report path that already exists causes exit 1 and stays untouched.
+
 ## Input and limits
 
 The pair is UTF-8 JSON up to 128 KiB, optionally with a single leading BOM. Each of `before` and `after` must contain exactly `owner`, `key`, `boundary`, `caption` and `files`. Identifiers and file names use 1–64 ASCII letters, digits, periods, underscores or hyphens. Use 1–8 ordered `[filename, text]` pairs. Each UTF-8 file body and caption may contain up to 4,096 bytes. Invalid UTF-8, malformed surrogate pairs, extra fields and duplicate keys fail before lookup. Characters inside fields are preserved. See the [split example](examples/split.json) for the input shape.

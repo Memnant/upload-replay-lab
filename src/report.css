@@ -1,0 +1,112 @@
+* { box-sizing:border-box }
+:root { --ink:#172f36; --muted:#49616a; --line:#ccd6d5; --mint:#d9f3e9; --green:#055c4b; --rust:#9b3a19 }
+body { margin:0; background:#eef2f1; color:var(--ink); font:16px/1.5 'Segoe UI',Arial,sans-serif }
+main { max-width:1010px; margin:2.5rem auto; padding:0 clamp(1rem,4vw,3.3rem); background:#fff; box-shadow:0 6px 32px #1739330d }
+h1,h2,h3,p,dl,dd { margin:0 }
+h1 { margin:.4rem 0 .8rem; font:normal clamp(2rem,4.4vw,3.4rem)/1.08 Georgia,serif; letter-spacing:-.035em }
+h2 { font-size:1.17rem }
+h2 span { margin-left:.6rem; color:var(--muted); font-size:.86rem; font-weight:500 }
+h3 { font-size:1rem; margin-bottom:.4rem }
+header,header strong,.lead,aside dl div { display:flex; align-items:center }
+header { justify-content:space-between; padding:1.25rem 0; border-bottom:2px solid; gap:.5rem; flex-wrap:wrap }
+header strong { font-size:1.12rem; gap:.75rem; letter-spacing:-.025em }
+i { display:inline-block; margin-left:4px; width:1.35rem; height:1rem; border:2px solid; background:var(--mint); box-shadow:-3px 3px #fff,-5px 5px var(--green); transform:translateY(-2px) }
+header span, .eyebrow, aside h2 { font-weight:700; font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green) }
+header span { color:var(--muted) }
+.lead { justify-content:space-between; padding:2rem 0; gap:3rem }
+.lead p { line-height:1.6; max-width:59ch }
+.lead .contrast { margin-top:.9rem; font-size:.9rem; color:var(--muted); border-left:.18rem solid #cda08b; padding-left:.75rem; overflow-wrap:anywhere }
+.contrast strong { font-weight:600; color:var(--ink) }
+aside { flex:0 0 32%; padding:1rem 1.2rem; background:#f2f6f5; border-top:3px solid var(--green) }
+aside h2 { margin-bottom:.5rem }
+aside dl div { align-items:baseline; justify-content:space-between; gap:.75rem; font-size:.86rem; padding:.08rem 0 }
+aside dt { color:var(--muted) }
+aside dd { text-align:right; font-weight:600 }
+.hint { color:var(--muted); margin:.25rem 0 .95rem; font-size:.92rem }
+.hint span:not(.screen) { white-space:nowrap }
+.print { display:none }
+.hint b { padding-left:.5rem; font:700 1.13em monospace; color:var(--ink) }
+summary { cursor:pointer; list-style:none }
+summary::-webkit-details-marker { display:none }
+summary:focus-visible { outline:3px solid #0759ae; outline-offset:-3px }
+summary::after { content:'+'; font:1.4rem/1 monospace; text-align:center }
+details[open] > summary::after { content:'−' }
+.labels,.row summary { display:grid; grid-template-columns:2.6rem 1fr 17rem 1.15rem; align-items:center; column-gap:.5rem; padding:.64rem .75rem }
+.labels { font-size:.77rem; font-weight:600; color:#fff; background:var(--ink); text-align:center }
+.labels > :nth-child(2) { text-align:left }
+.tests { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); text-align:center }
+.tests b { font:700 1.05rem/1.4rem 'Consolas',monospace; display:inline-block; min-width:1.4rem; border-radius:50% }
+.same b { color:#35535c }
+.diff b { color:var(--rust); background:#ffeadf }
+.row { border-bottom:1px solid var(--line) }
+.row[open] { border:1px solid var(--ink) }
+.row summary:hover,.note summary:hover { background:#f2f6f5 }
+.rank, .card strong { font:600 .87rem/1.5 'Consolas',monospace; color:var(--muted) }
+.rank { text-align:center }
+.card { display:flex; align-items:baseline; font-size:.94rem; gap:1rem }
+.chosen summary,.chosen summary:hover { background:var(--mint); color:var(--green); font-weight:700; border-left:.3rem solid }
+.chosen :is(.card strong,.rank,.same b) { color:inherit }
+.chosen .rank { font-weight:800 }
+.inside { display:grid; gap:1.75rem; grid-template-columns:1fr 1fr; align-items:start; padding:1.25rem; font-size:.9rem; overflow-wrap:anywhere }
+.inside > * { min-width:0 }
+table { width:100%; border-collapse:collapse; table-layout:fixed; text-align:left; font-size:.85rem }
+caption { text-align:left; font-weight:700; margin-bottom:.45rem }
+th,td { padding:.31rem; border-bottom:1px solid var(--line); vertical-align:top }
+.disagree { color:var(--rust); background:#fff1e9 }
+code { font: .8rem/1.5 'Consolas',monospace; overflow-wrap:anywhere }
+.meta,footer { color:var(--muted); font-size:.84rem }
+.meta { margin:.7rem 0 .25rem }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.note { font-size:.94rem; border-bottom:1px solid var(--line) }
+.note:first-of-type { margin-top:1.5rem; border-top:2px solid var(--ink) }
+.note summary { display:flex; gap:.6rem; justify-content:space-between; padding:.8rem .75rem; font-weight:600 }
+.note[open] { padding-bottom:1rem }
+.note p { margin-bottom:.6rem; max-width:82ch }
+.ids dt { margin-top:.6rem; font-weight:600 }
+.ids dd { margin-bottom:.6rem }
+footer { padding:1.3rem 0 }
+@media (max-width:54rem) {
+  main { margin:0 auto }
+  .lead { gap:1.3rem }
+  .labels,.row summary { grid-template-columns:2rem 1fr 14rem 1rem; column-gap:.45rem; padding:.65rem .3rem }
+  .card { gap:.6rem }
+  .inside { padding:.85rem; gap:1rem }
+}
+@media (max-width:43rem) {
+  .lead { display:block; padding:1.35rem 0 }
+  aside { margin-top:1.2rem }
+  .inside { display:block }
+  .inside > div { margin-top:1rem }
+  .labels,.row summary { grid-template-columns:1.8rem minmax(0,1fr) 1rem; row-gap:.45rem }
+  .labels { font-size:.72rem }
+  .tests { grid-column:2; grid-row:2; max-width:22rem }
+  summary::after { grid-column:3; grid-row:1 }
+  .rank { align-self:start }
+  .chosen summary { border-left:0; border-bottom:3px solid }
+  .meta { overflow-wrap:anywhere }
+}
+@media (max-width:24rem) {
+  .labels,.row summary { column-gap:.22rem; padding:.64rem .15rem }
+  .tests { grid-column:1 / -1 }
+  .card { display:block }
+  .card strong { margin-right:.5rem }
+}
+@media (forced-colors:active) {
+  .labels,.chosen summary,.diff b { border:1px solid }
+  .chosen summary { border-width:3px }
+  .row summary:focus-visible,.note summary:focus-visible { outline-color:Highlight }
+}
+@media print {
+  .screen,.note:not([open]) { display:none }
+  .print { display:inline }
+  summary:focus-visible { outline:none }
+  footer { break-inside:avoid; padding:.85rem 0 }
+  footer code { font-size:.72rem }
+  body,main,.labels,aside { color:#111; background:white; box-shadow:none }
+  main { padding:0; margin:0 }
+  .labels,.row summary { grid-template-columns:2rem 1fr 14rem 1rem; padding:.36rem .1rem }
+  .lead { padding:1rem 0 }
+  .row,.note,aside { break-inside:avoid }
+  .chosen summary { border:2px solid }
+  summary::after { content:none !important }
+}
