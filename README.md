@@ -25,6 +25,10 @@ The [result](results/delimiter.selection.json) selects the sixth card, R02. Only
 
 **Review it offline.** Open [results/delimiter.html](results/delimiter.html) from the checkout in a browser. Expand rows 1 and 6 to compare the change, the recorded excerpt range and the lesson read at the pin. [Preview](results/delimiter.png) · [Generate a report from another saved receipt](PAIR.md#share-an-offline-report).
 
+## Try a binary retry
+
+What if one byte moves across the split between files while the runtime also picks a fresh delimiter? After installing the pinned tools, run `node scripts/native.mjs`. The [seven native FormData trials](NATIVE.md) use the same verified lookup. Two match a whole pattern, three have two separate analogies and two lack enough evidence. No upload is sent.
+
 ## Review a single answer
 
 After installing the dependencies, try the same proposal with two different receipts. The second command intentionally exits 2.

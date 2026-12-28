@@ -8,8 +8,8 @@
     "node": ">=22.14.0"
   },
   "scripts": {
-    "test": "node --test test/compare.test.mjs test/review.test.mjs test/pair.test.mjs",
-    "test:local": "node --test test/review-local.test.mjs test/match-local.test.mjs && node scripts/questions.mjs && node scripts/pair-evaluation.mjs",
+    "test": "node --test test/compare.test.mjs test/review.test.mjs test/pair.test.mjs test/native.test.mjs",
+    "test:local": "node --test test/review-local.test.mjs test/match-local.test.mjs test/native-local.test.mjs && node scripts/questions.mjs && node scripts/pair-evaluation.mjs",
     "review": "node scripts/review.mjs",
     "match": "node scripts/match.mjs",
     "experiment": "node scripts/experiment.mjs",

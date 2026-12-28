@@ -17,7 +17,7 @@ function identifier(value) {
   assert.match(string(value), /^[A-Za-z0-9._-]{1,64}$/);
   return value;
 }
-function parts(input) {
+function parts(input, bytesOf = (text) => Buffer.from(string(text))) {
   fields(input, ['owner', 'key', 'boundary', 'caption', 'files']);
   assert.ok(Array.isArray(input.files) && input.files.length > 0 && input.files.length <= 8);
   return {
@@ -27,7 +27,7 @@ function parts(input) {
     caption: string(input.caption),
     files: input.files.map((file) => {
       assert.ok(Array.isArray(file) && file.length === 2);
-      const bytes = Buffer.from(string(file[1]));
+      const bytes = bytesOf(file[1]);
       return { name: identifier(file[0]), size: bytes.length, hex: bytes.toString('hex') };
     }),
   };
@@ -69,6 +69,24 @@ function describe(before, after) {
 export function describePair(pair) {
   fields(pair, ['before', 'after']);
   return describe(parts(pair.before), parts(pair.after));
+}
+
+// Native form parts may contain any bytes. Keep them out of the text-only
+// JSON input format. Decode the structure once, then hold one variable fixed.
+export function bytePatterns({ before, after }) {
+  const bytes = (value) => {
+    assert.ok(value instanceof Uint8Array && value.byteLength <= 4096);
+    return Buffer.from(value);
+  };
+  const a = parts(before, bytes);
+  const b = parts(after, bytes);
+  const whole = describe(a, b);
+  if (a.boundary === b.boundary) return { whole };
+  return {
+    whole,
+    boundary: describe(a, { ...a, boundary: b.boundary }),
+    fields: describe(a, { ...b, boundary: a.boundary }),
+  };
 }
 
 // Derive the reference patterns from the project's actual Request.formData()
